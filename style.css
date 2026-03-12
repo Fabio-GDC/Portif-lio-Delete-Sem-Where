@@ -1,0 +1,358 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: none;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+}
+
+html{
+    font-size: 62.5%;
+    scroll-behavior: smooth; /* Adicionado para a rolagem dos links ficar suave */
+}
+
+body{
+    width: 100%;
+    /* Removido o height: 100vh fixo para permitir rolagem pelas outras seções */
+    overflow-x: hidden;
+    background-color: black;
+    color: white;
+}
+
+header{
+    margin-top: 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem 9%;
+    background-color: rgba(0, 0, 0, 0.8); /* Fundo semi-transparente para o menu flutuante não sumir nos textos */
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.logo{
+    font-size: 3rem;
+    color: #1f1536;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.5s ease;
+}
+
+.logo:hover{
+    transform: scale(1.1);
+}
+
+nav a{
+    font-size: 1.8rem;
+    color: white;
+    margin-left: 4rem;
+    font-weight: 500;
+    transition: 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+nav a:hover,
+nav a.active{
+    color: #1f1536;
+    border-bottom: 3px solid #1f1536;
+}
+
+/* Títulos das seções */
+.heading {
+    text-align: center;
+    font-size: 5rem;
+    margin-bottom: 5rem;
+}
+
+section{
+    min-height: 100vh;
+    padding: 10rem 9% 5rem; /* Ajustei o padding-top para o menu não cobrir os títulos */
+}
+
+/* HOME */
+.home{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8rem;
+    background-color: black;
+}
+
+.home .home-content h1{
+    font-size: 6rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+span{
+    color: #1f1536;
+}
+
+.home-content h3{
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.home-content p{
+    font-size: 1.6rem;
+    line-height: 1.6;
+}
+
+.home-img{
+    border-radius: 50%;
+}
+
+.home-img img{
+    position: relative;
+    width: 32vw;
+    border-radius: 50%;
+    box-shadow: 0 0 25px solid #1f1536;
+    cursor: pointer;
+    transition: 0.2s linear;
+}
+
+.home-img img:hover{
+    /* font-size e font-weight em img não têm efeito, mudei para um efeito visual de escala */
+    transform: scale(1.02); 
+}
+
+.social-icons a{
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 4rem;
+    height: 4rem;
+    background-color: transparent;
+    border: 0.2rem solid #1f1536;
+    font-size: 2rem;
+    border-radius: 50%;
+    margin: 3rem 1.5rem 3rem 0;
+    transition: 0.3s ease;
+    color: #1f1536;
+}
+
+.social-icons a:hover{
+    color: black;
+    transform: scale(1.3) translateY(-5px);
+    background-color: #1f1536;
+    box-shadow: 0  0 25px #1f1536;
+}
+
+.btn{
+    display: inline-block;
+    padding: 1rem 2.8rem;
+    background-color: black;
+    border-radius: 4rem;
+    font-size: 1.6rem;
+    color: #1f1536;
+    letter-spacing: 0.3rem;
+    font-weight: 600;
+    border: 2px solid #1f1536;
+    transition: 0.3s ease;
+    cursor: pointer;
+    margin-top: 3rem;
+}
+
+.btn:hover{
+    transform: scale3d(1.03, 1.03, 1.03); /* Correção da sintaxe do scale3d */
+    background-color: #1f1536;
+    color: black;
+    box-shadow: 0 0 25px #1f1536;
+}
+
+/* ANIMAÇÃO DE TEXTO */
+.typing-text{
+    font-size: 34px;
+    font-weight: 600;
+    min-width: 280px;
+}
+
+.typing-text span{
+    position: relative;
+}
+
+.typing-text span::before{
+    content: "Desenvolvedores Web";
+    color: #1f1536;
+    animation: words 20s infinite;
+}
+
+.typing-text span::after{
+    content: "";
+    background-color: black;
+    position: absolute;
+    width: calc(100% + 8px);
+    height: 100%;
+    border-left: 3px solid black;
+    right: -8px;
+    /* Aqui adicionamos a animação 'typing' sincronizada para durar 4 segundos (20s totais / 5 palavras) */
+    animation: cursor 0.6s infinite, typing 4s steps(15) infinite; 
+}
+
+@keyframes typing {
+    0%, 10%, 100% {
+        width: calc(100% + 8px); /* Texto coberto (apagado) */
+    }
+    40%, 60% {
+        width: 0; /* Texto revelado (digitado) */
+    }
+}
+
+@keyframes cursor{
+    to{
+        border-left: 3px solid #1f1536;
+    }
+}
+
+@keyframes words{
+    0%, 20%{
+        content: "Desenvolvedores Web";
+    }
+    21%, 40%{
+        content: "Desenvolvedores Back-end";
+    }
+    41%, 60%{
+        content: "Analistas de Dados";
+    }
+    61%, 80%{
+        content: "Estudantes de Tecnologia";
+    }
+    81%, 100%{
+        content: "Programadores";
+    }
+}
+
+/* ... (Mantenha o resto do CSS original) ... */
+
+/* SEÇÃO EQUIPE E PROJETOS */
+/* Alterado para controlar o alinhamento e a quebra */
+.team-grid, .project-container {
+    display: flex;
+    justify-content: center; /* Centraliza os cards no meio da linha */
+    align-items: flex-start; /* Alinha os cards pelo topo */
+    flex-wrap: wrap; /* Permite que os cards pulem de linha */
+    gap: 3rem; /* Espaço entre os cards */
+    max-width: 1200px; /* Largura máxima para a grade não se esticar muito */
+    margin: 0 auto; /* Centraliza o contêiner inteiro na página */
+}
+
+/* Alterado para forçar o tamanho uniforme */
+.team-box, .project-box {
+    /* Força cada card a ocupar 1/3 da largura da linha (menos o gap) */
+    flex: 0 0 calc(33.333% - 2rem); 
+    background-color: #111;
+    padding: 3rem 2rem;
+    border-radius: 2rem;
+    text-align: center;
+    border: 2px solid #1f1536;
+    transition: 0.4s ease;
+    box-sizing: border-box; /* Garante que o padding não aumente o tamanho */
+}
+
+.team-box:hover, .project-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 25px #1f1536;
+}
+
+.team-box img {
+    width: 15rem;
+    height: 15rem;
+    border-radius: 50%;
+    border: 3px solid #1f1536;
+    margin-bottom: 2rem;
+    object-fit: cover;
+}
+
+.team-box h3, .project-box h3 {
+    font-size: 2.6rem;
+    margin-bottom: 1rem;
+    color: white; /* Garante que o nome seja branco */
+}
+
+.team-box p, .project-box p {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    line-height: 1.5;
+    color: white; /* Garante que a descrição seja branca */
+}
+
+.project-box i {
+    font-size: 5rem;
+    color: #1f1536;
+    margin-bottom: 1.5rem;
+}
+
+/* ... (Mantenha o resto do CSS original) ... */
+/* RESPONSIVIDADE */
+@media (max-width: 1000px){
+    .home{
+        gap: 4rem;
+    }
+}
+
+@media(max-width:995px){
+    .home{
+        flex-direction: column;
+        margin: 5rem 4rem;
+        text-align: center;
+    }
+
+    .home .home-content h3{
+        font-size: 2.5rem;
+    }
+
+    .home-content h1{
+        font-size: 5rem;
+    }
+
+    .home-img img{
+        width: 70vw;
+        margin-top: 4rem;
+    }
+    
+    .social-icons {
+        display: flex;
+        justify-content: center;
+    }
+
+    nav{
+        position: absolute;
+        display: none;
+        top: 0;
+        right: 0;
+        width: 40%;
+        border-left: 3px solid #1f1536;
+        border-bottom: 3px solid #1f1536;
+        border-bottom-left-radius: 2rem;
+        padding: 1rem;
+        background-color: #161616;
+        border-top: 0.1rem solid rgba(0,0,0,0.1);
+    }
+
+    nav.active{
+        display: block;
+    }
+
+    nav a{
+        display: block;
+        font-size: 2rem;
+        margin: 3rem 0;
+        margin-left: 0;
+    }
+
+    nav a:hover,
+    nav a.active{
+        padding: 1rem;
+        border-radius: 0.5rem;
+        border-bottom: 0.5rem solid #1f1536;
+    }
+}
